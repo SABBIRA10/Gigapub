@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Giga Pub - ইনকাম করুন সহজে!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://ad.gigapub.tech/script?id=1535"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            min-height: 95vh;
+        }
+        
+        /* Welcome Screen */
+        .welcome-screen {
+            padding: 30px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 95vh;
+        }
+        
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 114, 255, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .app-icon i {
+            font-size: 40px;
+            color: white;
+        }
+        
+        .app-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .app-slogan {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+        
+        .start-btn {
+            background: linear-gradient(to right, #00c853, #00b248);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0, 200, 83, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 200, 83, 0.6);
+        }
+        
+        /* Referral Input Screen */
+        .referral-screen {
+            display: none;
+            padding: 25px 15px;
+            text-align: center;
+            min-height: 95vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .referral-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.95rem;
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 280px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .referral-input:focus {
+            outline: none;
+            border-color: #4fc3f7;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            justify-content: center;
+            width: 100%;
+            max-width: 280px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #00c853, #00b248);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .skip-btn {
+            background: linear-gradient(to right, #ff5252, #ff4081);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        /* Main App Screen */
+        .screen {
+            display: none;
+            padding: 15px;
+            min-height: 95vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+        
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4fc3f7;
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .balance {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .balance i {
+            color: #ffd600;
+            margin-right: 4px;
+        }
+        
+        .user-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4081, #7c4dff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #4fc3f7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-title i {
+            font-size: 1.4rem;
+        }
+        
+        .ad-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .ad-btn {
+            background: linear-gradient(135deg, #ff5252, #ff4081);
+            color: white;
+            border: none;
+            padding: 12px 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 82, 82, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .ad-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 82, 82, 0.6);
+        }
+        
+        .ad-btn i {
+            font-size: 1.6rem;
+        }
+        
+        .counter {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .counter span {
+            font-weight: 700;
+            color: #4fc3f7;
+            font-size: 1.1rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 10px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .feature i {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #4fc3f7;
+        }
+        
+        .feature-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .feature-desc {
+            font-size: 0.8rem;
+            color: #b0b0b0;
+            line-height: 1.3;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            margin-top: 8px;
+        }
+        
+        /* Bonus Screen */
+        .bonus-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        
+        .bonus-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .bonus-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(79, 195, 247, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.1rem;
+            color: #4fc3f7;
+        }
+        
+        .bonus-details {
+            flex: 1;
+        }
+        
+        .bonus-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .bonus-amount {
+            color: #ffd600;
+            font-weight: 700;
+        }
+        
+        .bonus-progress {
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 4px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #00c853, #00b248);
+            border-radius: 4px;
+        }
+        
+        /* Withdrawal Screen */
+        .withdrawal-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .input-group {
+            margin-bottom: 12px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.95rem;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: 2px solid #4fc3f7;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #00c853, #00b248);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+        .notice {
+            background: rgba(255, 215, 0, 0.15);
+            border-left: 4px solid #ffd600;
+            padding: 10px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            font-size: 0.85rem;
+        }
+        
+        .notice-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            color: #ffd600;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .app-title {
+                font-size: 1.8rem;
+            }
+            
+            .ad-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="container">
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="app-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+            <h1 class="app-title">Giga Pub</h1>
+            <p class="app-slogan">অ্যাড দেখে সহজে টাকা ইনকাম করুন, প্রতিদিন হাজার টাকা আয় করুন!</p>
+            <button class="start-btn" id="startBtn">
+                <i class="fas fa-play"></i> স্টার্ট
+            </button>
+            
+            <div class="footer">
+                <p>ডেভেলপার: <strong>MD AZMIR HOSSAIN</strong></p>
+                <p>© 2023 Giga Pub - সর্বস্বত্ব সংরক্ষিত</p>
+            </div>
+        </div>
+        
+        <!-- Referral Input Screen -->
+        <div class="referral-screen" id="referralScreen">
+            <div class="app-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h1 class="app-title">রেফারেল কোড</h1>
+            <p class="app-slogan">রেফারেল কোড দিন (ঐচ্ছিক) এবং বোনাস পান</p>
+            
+            <input type="text" class="referral-input" id="referralCodeInput" placeholder="রেফারেল কোড লিখুন">
+            
+            <div class="btn-group">
+                <button class="submit-btn" id="submitReferralBtn">
+                    <i class="fas fa-check"></i> জমা দিন
+                </button>
+                <button class="skip-btn" id="skipReferralBtn">
+                    <i class="fas fa-forward"></i> স্কিপ করুন
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main App Screen -->
+        <div class="screen" id="appScreen">
+            <div class="header">
+                <div class="logo">Giga Pub</div>
+                <div class="user-info">
+                    <div class="balance">
+                        <i class="fas fa-wallet"></i> ৳<span id="userBalance">0.00</span>
+                    </div>
+                    <div class="user-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-ad"></i> অ্যাড দেখুন টাকা কামান</h2>
+                <p>নিচের বাটনে ক্লিক করে অ্যাড দেখুন এবং প্রতিটি অ্যাড দেখার জন্য ৳০.২০ করে উপার্জন করুন!</p>
+                
+                <div class="ad-buttons">
+                    <button class="ad-btn" id="adBtn1">
+                        <i class="fas fa-play-circle"></i>
+                        অ্যাড ১
+                    </button>
+                    <button class="ad-btn" id="adBtn2">
+                        <i class="fas fa-play-circle"></i>
+                        অ্যাড ২
+                    </button>
+                </div>
+                
+                <div class="counter">
+                    আজকের অ্যাড দেখা: <span id="todayCount">0</span> টি
+                </div>
+                <div class="counter">
+                    মোট অ্যাড দেখা: <span id="totalCount">0</span> টি
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-star"></i> বিশেষ সুবিধা</h2>
+                
+                <div class="features">
+                    <div class="feature" id="bonusFeature">
+                        <i class="fas fa-gift"></i>
+                        <div class="feature-title">বোনাস রিওয়ার্ড</div>
+                        <div class="feature-desc">প্রতি ১০০টি অ্যাড দেখার পর ৫ টাকা বোনাস পান</div>
+                    </div>
+                    <div class="feature" id="challengeFeature">
+                        <i class="fas fa-trophy"></i>
+                        <div class="feature-title">দৈনিক চ্যালেঞ্জ</div>
+                        <div class="feature-desc">৫০০টি অ্যাড দেখে ২৫ টাকা বোনাস পান</div>
+                    </div>
+                    <div class="feature" id="withdrawalFeature">
+                        <i class="fas fa-wallet"></i>
+                        <div class="feature-title">টাকা উত্তোলন</div>
+                        <div class="feature-desc">মাত্র ৫০ টাকা উত্তোলন করুন বিকাশ/নগদে</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>ডেভেলপার: <strong>MD AZMIR HOSSAIN</strong></p>
+                <p>© 2023 Giga Pub - সর্বস্বত্ব সংরক্ষিত</p>
+            </div>
+        </div>
+        
+        <!-- Bonus Screen -->
+        <div class="screen" id="bonusScreen">
+            <div class="header">
+                <button class="back-btn" id="backFromBonus">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo">বোনাস রিওয়ার্ড</div>
+                <div class="user-info">
+                    <div class="balance">
+                        <i class="fas fa-wallet"></i> ৳<span id="bonusBalance">0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bonus-info">
+                <div class="bonus-item">
+                    <div class="bonus-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="bonus-details">
+                        <div class="bonus-title">১০০ অ্যাড বোনাস</div>
+                        <div>প্রতি ১০০টি অ্যাড দেখার পর ৫ টাকা বোনাস পান</div>
+                        <div class="bonus-progress">
+                            <div class="progress-bar" id="bonusProgress1" style="width: 0%"></div>
+                        </div>
+                        <div>অগ্রগতি: <span id="bonusCount1">0</span>/100</div>
+                    </div>
+                </div>
+                
+                <div class="bonus-item">
+                    <div class="bonus-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="bonus-details">
+                        <div class="bonus-title">৫০০ অ্যাড চ্যালেঞ্জ</div>
+                        <div>৫০০টি অ্যাড দেখে ২৫ টাকা বোনাস পান</div>
+                        <div class="bonus-progress">
+                            <div class="progress-bar" id="bonusProgress2" style="width: 0%"></div>
+                        </div>
+                        <div>অগ্রগতি: <span id="bonusCount2">0</span>/500</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-info-circle"></i> নোটিশ</h2>
+                <p>বোনাসগুলো স্বয়ংক্রিয়ভাবে আপনার একাউন্টে যোগ হবে যখন আপনি শর্ত পূরণ করবেন।</p>
+            </div>
+        </div>
+        
+        <!-- Withdrawal Screen -->
+        <div class="screen" id="withdrawalScreen">
+            <div class="header">
+                <button class="back-btn" id="backFromWithdrawal">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo">টাকা উত্তোলন</div>
+                <div class="user-info">
+                    <div class="balance">
+                        <i class="fas fa-wallet"></i> ৳<span id="withdrawBalance">0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="withdrawal-card">
+                <div class="input-group">
+                    <label for="amount">উত্তোলনের পরিমাণ</label>
+                    <input type="number" id="amount" placeholder="৳ 50 থেকে ৳ 5000">
+                </div>
+                
+                <div class="input-group">
+                    <label for="method">পেমেন্ট মেথড</label>
+                    <select id="method">
+                        <option value="">পেমেন্ট মেথড নির্বাচন করুন</option>
+                        <option value="bkash">বিকাশ</option>
+                        <option value="nagad">নগদ</option>
+                        <option value="rocket">রকেট</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="account">একাউন্ট নম্বর</label>
+                    <input type="text" id="account" placeholder="01XXXXXXXXX">
+                </div>
+                
+                <button class="submit-btn" id="withdrawBtn">
+                    উত্তোলন রিকুয়েস্ট করুন
+                </button>
+            </div>
+            
+            <div class="notice">
+                <div class="notice-title">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>গুরুত্বপূর্ণ নোটিশ</h3>
+                </div>
+                <ul>
+                    <li>সর্বনিম্ন উত্তোলনযোগ্য পরিমাণ: <strong>৳৫০</strong></li>
+                    <li>উত্তোলন রিকুয়েস্ট করার পর <strong>২৪ ঘন্টা</strong> সময় লাগতে পারে</li>
+                    <li>২৪ ঘন্টার মধ্যে পেমেন্ট না পেলে সাপোর্টে যোগাযোগ করুন</li>
+                    <li>প্রতিদিন সর্বোচ্চ ৩টি উত্তোলন রিকুয়েস্ট করা যাবে</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-headset"></i> সাপোর্ট</h2>
+                <p>কোন সমস্যা হলে আমাদের সাপোর্ট টিমে যোগাযোগ করুন:</p>
+                <p style="margin-top: 10px;">
+                    <i class="fab fa-telegram"></i> টেলিগ্রাম: 
+                    <a href="#" style="color: #4fc3f7; text-decoration: none;">@gigapub_support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const referralScreen = document.getElementById('referralScreen');
+        const appScreen = document.getElementById('appScreen');
+        const bonusScreen = document.getElementById('bonusScreen');
+        const withdrawalScreen = document.getElementById('withdrawalScreen');
+        
+        const startBtn = document.getElementById('startBtn');
+        const adBtn1 = document.getElementById('adBtn1');
+        const adBtn2 = document.getElementById('adBtn2');
+        
+        const bonusFeature = document.getElementById('bonusFeature');
+        const challengeFeature = document.getElementById('challengeFeature');
+        const withdrawalFeature = document.getElementById('withdrawalFeature');
+        
+        const backFromBonus = document.getElementById('backFromBonus');
+        const backFromWithdrawal = document.getElementById('backFromWithdrawal');
+        
+        const todayCountEl = document.getElementById('todayCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const userBalanceEl = document.getElementById('userBalance');
+        const bonusBalanceEl = document.getElementById('bonusBalance');
+        const withdrawBalanceEl = document.getElementById('withdrawBalance');
+        
+        const bonusProgress1 = document.getElementById('bonusProgress1');
+        const bonusCount1 = document.getElementById('bonusCount1');
+        const bonusProgress2 = document.getElementById('bonusProgress2');
+        const bonusCount2 = document.getElementById('bonusCount2');
+        
+        const submitReferralBtn = document.getElementById('submitReferralBtn');
+        const skipReferralBtn = document.getElementById('skipReferralBtn');
+        const referralCodeInput = document.getElementById('referralCodeInput');
+        
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        
+        // User data
+        let userData = {
+            todayCount: 0,
+            totalCount: 0,
+            balance: 0.00,
+            bonus100: 0,
+            bonus500: 0,
+            username: "User" + Math.floor(Math.random() * 1000),
+            hasEnteredReferral: false
+        };
+        
+        // Load data from localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('gigaPubUserData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            }
+            updateUI();
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('gigaPubUserData', JSON.stringify(userData));
+        }
+        
+        // Update all UI elements
+        function updateUI() {
+            // Main screen
+            todayCountEl.textContent = userData.todayCount;
+            totalCountEl.textContent = userData.totalCount;
+            userBalanceEl.textContent = userData.balance.toFixed(2);
+            
+            // Bonus screen
+            bonusBalanceEl.textContent = userData.balance.toFixed(2);
+            const progress100 = Math.min(100, userData.totalCount % 100);
+            bonusProgress1.style.width = `${(progress100 / 100) * 100}%`;
+            bonusCount1.textContent = progress100;
+            
+            const progress500 = Math.min(500, userData.totalCount);
+            bonusProgress2.style.width = `${(progress500 / 500) * 100}%`;
+            bonusCount2.textContent = progress500;
+            
+            // Withdrawal screen
+            withdrawBalanceEl.textContent = userData.balance.toFixed(2);
+        }
+        
+        // Initialize the app
+        function initApp() {
+            loadData();
+            
+            // Show referral screen only for new users who haven't entered referral
+            if (!userData.hasEnteredReferral) {
+                welcomeScreen.style.display = 'none';
+                referralScreen.style.display = 'flex';
+                appScreen.style.display = 'none';
+                bonusScreen.style.display = 'none';
+                withdrawalScreen.style.display = 'none';
+            } else {
+                welcomeScreen.style.display = 'flex';
+                referralScreen.style.display = 'none';
+                appScreen.style.display = 'none';
+                bonusScreen.style.display = 'none';
+                withdrawalScreen.style.display = 'none';
+            }
+        }
+        
+        // Show ad function
+        function showAd() {
+            window.showGiga()
+                .then(() => {
+                    // Reward logic
+                    userData.todayCount++;
+                    userData.totalCount++;
+                    userData.balance += 0.20; // 0.20 Taka per ad
+                    
+                    // Check for 100 ads bonus
+                    if (userData.totalCount % 100 === 0) {
+                        userData.balance += 5.00;
+                        alert("অভিনন্দন! আপনি ১০০টি অ্যাড সম্পূর্ণ করেছেন এবং ৳৫ বোনাস পেয়েছেন!");
+                    }
+                    
+                    // Check for 500 ads bonus
+                    if (userData.totalCount === 500) {
+                        userData.balance += 25.00;
+                        alert("অভিনন্দন! আপনি ৫০০টি অ্যাড সম্পূর্ণ করেছেন এবং ৳২৫ বোনাস পেয়েছেন!");
+                    }
+                    
+                    // Update UI and save data
+                    updateUI();
+                    saveData();
+                })
+                .catch(e => {
+                    console.error("Ad error:", e);
+                    alert("দুঃখিত, অ্যাড লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।");
+                });
+        }
+        
+        // Event Listeners
+        startBtn.addEventListener('click', function() {
+            welcomeScreen.style.display = 'none';
+            appScreen.style.display = 'block';
+        });
+        
+        adBtn1.addEventListener('click', showAd);
+        adBtn2.addEventListener('click', showAd);
+        
+        // Navigation to feature screens
+        bonusFeature.addEventListener('click', function() {
+            appScreen.style.display = 'none';
+            bonusScreen.style.display = 'block';
+        });
+        
+        challengeFeature.addEventListener('click', function() {
+            appScreen.style.display = 'none';
+            bonusScreen.style.display = 'block';
+        });
+        
+        withdrawalFeature.addEventListener('click', function() {
+            appScreen.style.display = 'none';
+            withdrawalScreen.style.display = 'block';
+        });
+        
+        // Back buttons
+        backFromBonus.addEventListener('click', function() {
+            bonusScreen.style.display = 'none';
+            appScreen.style.display = 'block';
+        });
+        
+        backFromWithdrawal.addEventListener('click', function() {
+            withdrawalScreen.style.display = 'none';
+            appScreen.style.display = 'block';
+        });
+        
+        // Referral buttons
+        submitReferralBtn.addEventListener('click', function() {
+            const referralCode = referralCodeInput.value;
+            if (referralCode.trim() !== "") {
+                alert("রেফারেল কোড সফলভাবে জমা হয়েছে!");
+                // Here you would normally process the referral code
+            }
+            userData.hasEnteredReferral = true;
+            saveData();
+            referralScreen.style.display = 'none';
+            appScreen.style.display = 'block';
+        });
+        
+        skipReferralBtn.addEventListener('click', function() {
+            userData.hasEnteredReferral = true;
+            saveData();
+            referralScreen.style.display = 'none';
+            appScreen.style.display = 'block';
+        });
+        
+        // Withdraw button
+        withdrawBtn.addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const method = document.getElementById('method').value;
+            const account = document.getElementById('account').value;
+            
+            if (!amount || amount < 50) {
+                alert("সর্বনিম্ন উত্তোলনযোগ্য পরিমাণ ৳৫০");
+                return;
+            }
+            
+            if (amount > userData.balance) {
+                alert("আপনার ব্যালেন্সে পর্যাপ্ত টাকা নেই");
+                return;
+            }
+            
+            if (!method) {
+                alert("পেমেন্ট মেথড নির্বাচন করুন");
+                return;
+            }
+            
+            if (!account || account.length < 11) {
+                alert("সঠিক একাউন্ট নম্বর দিন");
+                return;
+            }
+            
+            userData.balance -= amount;
+            updateUI();
+            saveData();
+            
+            alert(`৳${amount} উত্তোলনের রিকুয়েস্ট সফলভাবে জমা হয়েছে! পেমেন্ট প্রসেসিং হতে ২৪ ঘন্টা সময় লাগতে পারে।`);
+            
+            // Reset form
+            document.getElementById('amount').value = "";
+            document.getElementById('method').value = "";
+            document.getElementById('account').value = "";
+        });
+        
+        // Initialize the app
+        initApp();
+    </script>
+</body>
+</html>
